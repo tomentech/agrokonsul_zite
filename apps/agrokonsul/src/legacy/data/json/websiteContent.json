@@ -1,0 +1,441 @@
+{
+  "articles": [
+    {
+      "id": "ART-01",
+      "slug": "pemulihan-lahan-bawang-merah-nganjuk",
+      "kategori": "Studi Kasus",
+      "kategoriEn": "Case Study",
+      "tanggal": "2026-12-10",
+      "lokasi": "Sukomoro, Nganjuk",
+      "waktuBacaId": "4 menit baca",
+      "waktuBacaEn": "4 min read",
+      "judulId": "Pemulihan Lahan Bawang Merah Terdampak Layu Fusarium & Moler di Nganjuk",
+      "judulEn": "Shallot Soil Recovery from Fusarium Wilt & Twister Disease in Nganjuk",
+      "ringkasId": "Perbaikan pH bedengan dari 5,0 ke 6,4 dalam 4 minggu menekan serangan moler dan memulihkan pertumbuhan umbi hingga 88%.",
+      "ringkasEn": "Bed pH correction from 5.0 to 6.4 in 4 weeks suppressed twister wilt and recovered 88% of shallot bulbs.",
+      "paragrafId": [
+        "Serangan penyakit moler (Fusarium oxysporum) menjadi momok utama petani bawang merah di sentra Nganjuk setiap memasuki peralihan musim hujan. Pada blok lahan percontohan seluas 1,5 hektar di Kecamatan Sukomoro, kadar keasaman tanah tercatat turun hingga pH 5,0 akibat pemupukan nitrogen berlebih dan genangan parit bedengan.",
+        "Tim konsultan agronomi memulai program pemulihan terukur dengan pendalaman parit drainase setinggi 35 cm agar zona perakaran tidak jenuh air. Setelah drainase stabil, lahan diaplikasikan kombinasi Asam Humat 85% dan agen hayati Trichoderma secara berkala setiap 7 hari untuk menekan kolonisasi patogen tanah.",
+        "Memasuki minggu ketiga, penyemprotan Kalsium Silika dilakukan pada pagi hari guna memperkuat dinding sel batang semu bawang merah agar daun tetap tegak dan tidak melintir. Hasil evaluasi minggu keempat menunjukkan pertumbuhan akar serabut putih aktif kembali dengan tingkat pemulihan rumpun mencapai 88%."
+      ],
+      "paragrafEn": [
+        "Twister wilt caused by Fusarium oxysporum remains a major threat for shallot growers in Nganjuk during seasonal rain transitions. On a 1.5-hectare demonstration block in Sukomoro, soil pH had dropped to 5.0 due to heavy nitrogen use and poor furrow drainage.",
+        "Field agronomists initiated a measured recovery plan starting with deepening drainage furrows to 35 cm so roots would not sit in saturated soil. Once drainage stabilized, staged applications of 85% Humic Acid and Trichoderma were delivered every 7 days to suppress soil-borne pathogens.",
+        "By week three, morning sprays of Calcium Silica reinforced pseudostem cell walls to keep foliage upright and resilient. Week-four inspection confirmed vigorous white feeder root regrowth and an 88% recovery rate across affected beds."
+      ],
+      "kutipanId": "Pemulihan moler tidak cukup hanya dengan fungisida semprot; kunci utamanya ada pada perbaikan drainase bedengan dan keseimbangan pH zona akar.",
+      "kutipanEn": "Twister recovery requires more than foliar sprays; the real foundation is bed drainage and balanced root-zone pH.",
+      "poinUtamaId": [
+        "Pendalaman parit bedengan 35 cm menurunkan kelembaban berlebih zona akar.",
+        "Kocor Asam Humat + Trichoderma tiap 7 hari menaikkan pH tanah ke 6,4.",
+        "Kalsium Silika pagi hari memperkuat jaringan daun dan menekan penyebaran moler."
+      ],
+      "poinUtamaEn": [
+        "Deepening 35 cm bed furrows reduced excess root-zone moisture.",
+        "7-day Humic Acid + Trichoderma drenches lifted soil pH to 6.4.",
+        "Morning Calcium Silica strengthened leaf tissue against twister spread."
+      ],
+      "gambar": "/src/assets/images/material_recovery_pack_1796910869550.jpg",
+      "captionGambarId": "Paket formula pembenah tanah dan kalsium silika untuk pemulihan bedengan bawang merah di Nganjuk.",
+      "captionGambarEn": "Soil conditioner and calcium silica recovery package applied to Nganjuk shallot beds.",
+      "penulis": "Tim Agronomi Bawang Merah",
+      "jabatanPenulisId": "Divisi Pemulihan Lahan",
+      "jabatanPenulisEn": "Land Recovery Division"
+    },
+    {
+      "id": "ART-02",
+      "slug": "efektivitas-kalium-asam-humat-umbi-bawang-merah",
+      "kategori": "Jurnal",
+      "kategoriEn": "Journal",
+      "tanggal": "2026-12-05",
+      "lokasi": "Wanasari, Brebes",
+      "waktuBacaId": "5 menit baca",
+      "waktuBacaEn": "5 min read",
+      "judulId": "Efektivitas Kalium Tinggi & Asam Humat pada Fase Pembesaran Umbi Bawang Merah",
+      "judulEn": "High-Potassium & Humic Acid Efficacy in Shallot Bulb Bulking",
+      "ringkasId": "Aplikasi dosis terukur pada 35–50 HST meningkatkan bobot basah umbi varietas Bima Brebes hingga 28% serta kulit siung lebih padat.",
+      "ringkasEn": "Measured dosing at 35–50 DAP boosted Bima Brebes shallot bulb weight by up to 28% with firmer outer skins.",
+      "paragrafId": [
+        "Fase generatif bawang merah pada rentang 35 hingga 50 hari setelah tanam (HST) menentukan ukuran akhir umbi serta daya simpan pascapanen. Banyak petani masih menggunakan pupuk nitrogen tinggi pada fase ini sehingga daun terus memanjang namun pengisian umbi berjalan lambat.",
+        "Pengujian lapangan di Blok B Wanasari, Brebes, membandingkan petak kontrol petani dengan petak perlakuan dosis Kalium Sulfat (K2O 46%) yang dipadukan Asam Humat. Kalium berperan mempercepat translokasi asimilat fotosintesis dari daun menuju bakal siung.",
+        "Pada panen umur 62 HST, petak perlakuan mencatat rata-rata kenaikan bobot umbi bersih sebesar 28% dibanding kontrol. Selain lebih bernas, warna kulit siung lebih cerah dan susut bobot selama proses pengeringan askip turun signifikan."
+      ],
+      "paragrafEn": [
+        "The generative stage of shallots between 35 and 50 days after planting (DAP) governs final bulb sizing and post-harvest shelf life. Applying excessive nitrogen during this window prolongs leaf growth while delaying bulb filling.",
+        "Field trials in Wanasari, Brebes compared standard grower fertilization against targeted Potassium Sulfate (46% K2O) paired with Humic Acid. Potassium accelerates sugar translocation from foliage directly into developing cloves.",
+        "At 62 DAP harvest, treated plots delivered a 28% average increase in clean bulb weight alongside brighter red skin pigmentation and lower curing weight loss."
+      ],
+      "kutipanId": "Menggeser rasio nutrisi ke kalium tinggi sejak 35 HST membuat energi fotosintesis tersalur penuh ke pembesaran dan kepadatan siung.",
+      "kutipanEn": "Shifting nutrition toward high potassium from 35 DAP directs photosynthetic energy straight into bulb density.",
+      "poinUtamaId": [
+        "Hentikan nitrogen berlebih saat memasuki umur 35 HST agar umbi fokus mengisi.",
+        "Kombinasi K2O 46% + Asam Humat meningkatkan serapan hara kalium di tanah liat.",
+        "Bobot panen naik 28% dengan kulit umbi lebih mengkilap dan tahan simpan."
+      ],
+      "poinUtamaEn": [
+        "Taper nitrogen from 35 DAP so crops prioritize bulb expansion.",
+        "K2O 46% + Humic Acid improves potassium uptake in heavy clay soils.",
+        "Harvest weight climbed 28% with glossier skin and longer storage life."
+      ],
+      "gambar": "/src/assets/images/material_bionutri_1796910869316.jpg",
+      "captionGambarId": "Formulasi nutrisi kalium tinggi fase generatif bawang merah varietas Bima Brebes.",
+      "captionGambarEn": "High-potassium generative formula evaluated on Bima Brebes shallot plots.",
+      "penulis": "Dr. Hendra Kusuma",
+      "jabatanPenulisId": "Divisi Riset Nutrisi",
+      "jabatanPenulisEn": "Nutrient Research Division"
+    },
+    {
+      "id": "ART-03",
+      "slug": "manajemen-kelembaban-bedengan-bercak-ungu",
+      "kategori": "Teknologi Pertanian",
+      "kategoriEn": "Agri-Tech",
+      "tanggal": "2026-12-01",
+      "lokasi": "Dringu, Probolinggo",
+      "waktuBacaId": "4 menit baca",
+      "waktuBacaEn": "4 min read",
+      "judulId": "Manajemen Kelembaban Bedengan & Pencegahan Bercak Ungu Bawang Merah",
+      "judulEn": "Bed Moisture Control & Purple Blotch Prevention on Shallots",
+      "ringkasId": "Penjadwalan siram pagi terukur dan pencatatan kelembaban zona akar menekan serangan bercak ungu hingga 40% di musim lembab.",
+      "ringkasEn": "Scheduled morning irrigation and root-zone moisture logging reduced purple blotch incidence by up to 40%.",
+      "paragrafId": [
+        "Penyakit bercak ungu (Alternaria porri) atau trotol kerap berkembang cepat ketika daun bawang merah basah berkepanjangan pada malam hingga dini hari. Kebiasaan menyiram lahan pada sore hari di wilayah pesisir lembab justru memperpanjang periode embun yang memicu perkecambahan spora jamur.",
+        "Melalui pencatatan kondisi bedengan dan penjadwalan irigasi otomatis di Portal Client, mitra petani di Dringu, Probolinggo mulai memindahkan seluruh jadwal siram ke pukul 06.00–08.30 WIB. Sinar matahari pagi segera mengeringkan permukaan daun setelah penyiraman selesai.",
+        "Langkah sederhana ini dikombinasikan dengan penyemprotan pelindung daun berbasis kalsium setiap 5 hari saat curah hujan tinggi. Hasil pemantauan selama satu siklus tanam menunjukkan penurunan gejala trotol hingga 40% serta penghematan biaya fungisida kontak."
+      ],
+      "paragrafEn": [
+        "Purple blotch (Alternaria porri) spreads rapidly when shallot foliage remains wet overnight. Afternoon irrigation in humid coastal fields extends leaf wetness duration and accelerates fungal spore germination.",
+        "Using structured moisture logging and scheduled reminders inside the Client Portal, partner farms in Probolinggo shifted irrigation strictly to 06:00–08:30 WIB so morning sun dries foliage quickly.",
+        "Paired with protective calcium foliar applications every 5 days during rainy stretches, farms cut purple blotch lesions by 40% and lowered fungicide spend."
+      ],
+      "kutipanId": "Mengatur jam siram ke pagi hari adalah langkah nol biaya yang langsung memutus siklus embun malam pemicu bercak ungu.",
+      "kutipanEn": "Shifting watering to early morning is a zero-cost change that breaks the overnight leaf-wetness cycle.",
+      "poinUtamaId": [
+        "Pindahkan jadwal penyiraman ke rentang pukul 06.00–08.30 WIB.",
+        "Pantau kelembaban bedengan berkala agar permukaan tanah tidak becek.",
+        "Menekan risiko bercak ungu hingga 40% sekaligus menghemat fungisida."
+      ],
+      "poinUtamaEn": [
+        "Schedule field watering strictly between 06:00 and 08:30 WIB.",
+        "Log bed moisture levels regularly to prevent surface waterlogging.",
+        "Cuts purple blotch risk by up to 40% and reduces fungicide costs."
+      ],
+      "gambar": "/src/assets/images/hero_agrokonsul_field_1796988119709.jpg",
+      "captionGambarId": "Pemantauan keseragaman daun dan kelembaban bedengan bawang merah pada pagi hari di Probolinggo.",
+      "captionGambarEn": "Morning foliage uniformity and bed moisture inspection on Probolinggo shallot plots.",
+      "penulis": "Raka Pratama",
+      "jabatanPenulisId": "Unit Teknologi Lahan",
+      "jabatanPenulisEn": "Field Technology Unit"
+    },
+    {
+      "id": "ART-04",
+      "slug": "seleksi-bibit-bawang-merah-musim-hujan",
+      "kategori": "Jurnal",
+      "kategoriEn": "Journal",
+      "tanggal": "2026-11-27",
+      "lokasi": "Kersana, Brebes",
+      "waktuBacaId": "3 menit baca",
+      "waktuBacaEn": "3 min read",
+      "judulId": "Standar Seleksi Bibit Bawang Merah Bima Brebes untuk Produktivitas Musim Hujan",
+      "judulEn": "Bima Brebes Seed Selection Standards for Rainy-Season Productivity",
+      "ringkasId": "Pemilihan umbi bibit bermasa dormansi 65–75 hari menghasilkan daya tumbuh seragam di atas 94% dan anakan lebih kokoh.",
+      "ringkasEn": "Selecting seed bulbs cured for 65–75 days achieves over 94% uniform emergence and stronger tillering.",
+      "paragrafId": [
+        "Keberhasilan budidaya bawang merah di musim hujan sangat ditentukan oleh mutu fisiologis umbi bibit sebelum ditanam. Bibit yang masih terlalu muda atau belum melewati masa dormansi optimal cenderung tumbuh tidak serempak dan rentan membusuk di bedengan basah.",
+        "Berdasarkan catatan pendampingan lahan, umbi bibit varietas Bima Brebes berumur simpan 65–75 hari dengan ukuran seragam 5–7 gram per siung memberikan daya tumbuh rata-rata di atas 94%. Pemotongan ujung umbi dilakukan maksimal 1/4 bagian tepat sebelum tanam disertai perlakuan fungisida hayati."
+      ],
+      "paragrafEn": [
+        "Rainy-season shallot performance depends heavily on seed bulb physiological maturity prior to planting. Under-cured seed stock emerges unevenly and rots quickly in damp soil.",
+        "Field mentoring records show that Bima Brebes seed bulbs cured for 65–75 days at 5–7 grams per clove reach over 94% uniform germination when lightly tipped and treated with biological protectants."
+      ],
+      "kutipanId": "Bibit dengan masa simpan tepat menghemat biaya penyulaman dan menghasilkan panen yang matang serempak.",
+      "kutipanEn": "Properly cured seed stock eliminates costly replanting and delivers uniform maturity at harvest.",
+      "poinUtamaId": [
+        "Gunakan umbi bibit kering askip dengan masa simpan 65–75 hari.",
+        "Sortir bobot seragam 5–7 gram per siung untuk anakan optimal.",
+        "Aplikasikan pelindung hayati sesaat setelah pemotongan ujung bibit."
+      ],
+      "poinUtamaEn": [
+        "Choose dry cured seed bulbs stored for 65–75 days.",
+        "Grade cloves evenly at 5–7 grams for uniform tillering.",
+        "Coat trimmed bulb tips with biological protectant before planting."
+      ],
+      "gambar": "/src/assets/images/material_bionutri_1796910869316.jpg",
+      "captionGambarId": "Standarisasi nutrisi awal tanam dan perlakuan umbi bibit bawang merah sebelum ditanam.",
+      "captionGambarEn": "Pre-plant seed treatment and early nutrient standardization for shallots.",
+      "penulis": "Tim Agronomi Brebes",
+      "jabatanPenulisId": "Unit Pendampingan Bibit",
+      "jabatanPenulisEn": "Seed Mentoring Unit"
+    },
+    {
+      "id": "ART-05",
+      "slug": "pengendalian-ulat-grayak-bawang-merah-terpadu",
+      "kategori": "Studi Kasus",
+      "kategoriEn": "Case Study",
+      "tanggal": "2026-11-22",
+      "lokasi": "Kendal, Jawa Tengah",
+      "waktuBacaId": "4 menit baca",
+      "waktuBacaEn": "4 min read",
+      "judulId": "Pengendalian Ulat Grayak Bawang Merah dengan Perangkap Feromon & Hayati",
+      "judulEn": "Integrated Armyworm Control in Shallots Using Pheromone Traps",
+      "ringkasId": "Pemasangan perangkap feromon sejak 10 HST menekan populasi ngengat dan memangkas penggunaan insektisida kimia hingga 45%.",
+      "ringkasEn": "Deploying pheromone traps from 10 DAP curbed moth pressure and reduced chemical insecticide sprays by 45%.",
+      "paragrafId": [
+        "Serangan ulat grayak (Spodoptera exigua) sering membuat daun bawang merah berlubang dan mengering dari ujung apabila terlambat dideteksi. Di wilayah sentra Kendal, ketergantungan semprot berjadwal tanpa pengamatan populasi memicu resistensi hama dan membengkaknya biaya produksi.",
+        "Tim pendamping menerapkan pemasangan 12 unit perangkap feromon per hektar sejak umur 10 HST serta pembersihan kelompok telur secara rutin setiap pagi. Aplikasi agen hayati Bacillus thuringiensis dilakukan sore hari saat larva baru menetas sehingga daun tetap utuh hingga panen."
+      ],
+      "paragrafEn": [
+        "Beet armyworm (Spodoptera exigua) damages hollow shallot leaves rapidly when scouting is delayed. Blanket spraying without population monitoring drives pest resistance and higher production costs.",
+        "Mentors deployed 12 pheromone traps per hectare from 10 DAP alongside morning egg-mass scouting and evening Bacillus thuringiensis sprays, cutting chemical insecticide use by 45%."
+      ],
+      "kutipanId": "Memantau tangkapan ngengat lebih awal jauh lebih hemat daripada menyemprot saat larva sudah masuk ke dalam rongga daun.",
+      "kutipanEn": "Tracking adult moths early is far more economical than spraying after larvae bore inside hollow leaves.",
+      "poinUtamaId": [
+        "Pasang 12 perangkap feromon per hektar sejak umur 10 HST.",
+        "Lakukan penyemprotan agen hayati pada sore hari saat larva aktif.",
+        "Tekan biaya insektisida hingga 45% tanpa menurunkan hasil panen."
+      ],
+      "poinUtamaEn": [
+        "Install 12 pheromone traps per hectare starting at 10 DAP.",
+        "Apply biological sprays in the late afternoon when larvae emerge.",
+        "Cut insecticide expenses by up to 45% while protecting yield."
+      ],
+      "gambar": "/src/assets/images/hero_agrokonsul_field_1796988119709.jpg",
+      "captionGambarId": "Pemantauan blok bawang merah dan pemasangan perangkap feromon hama daun di Kendal.",
+      "captionGambarEn": "Field scouting and pheromone trap monitoring across Kendal shallot blocks.",
+      "penulis": "Tim Proteksi Tanaman",
+      "jabatanPenulisId": "Divisi Pengendalian Hama",
+      "jabatanPenulisEn": "Crop Protection Division"
+    },
+    {
+      "id": "ART-06",
+      "slug": "keseimbangan-kalsium-boron-cegah-busuk-umbi",
+      "kategori": "Jurnal",
+      "kategoriEn": "Journal",
+      "tanggal": "2026-11-18",
+      "lokasi": "Pati, Jawa Tengah",
+      "waktuBacaId": "5 menit baca",
+      "waktuBacaEn": "5 min read",
+      "judulId": "Peran Kalsium & Boron Menjaga Kekerasan Umbi Bawang Merah Saat Simpan",
+      "judulEn": "Calcium & Boron Synergy for Post-Harvest Shallot Bulb Firmness",
+      "ringkasId": "Suplai kalsium larut dan boron mikro pada fase generatif mempertebal dinding sel dan menurunkan susut simpan askip di bawah 12%.",
+      "ringkasEn": "Soluble calcium and boron during bulking strengthen cell walls and keep post-harvest storage shrinkage below 12%.",
+      "paragrafId": [
+        "Banyak petani fokus mengejar bobot panen basah namun menghadapi susut bobot tinggi serta umbi lunak setelah dua minggu penyimpanan. Salah satu pemicu utamanya adalah defisiensi kalsium dan boron saat sel umbi mengalami pembelahan cepat.",
+        "Hasil uji aplikasi pupuk daun kalsium-boron pada umur 32 dan 42 HST di lahan Pati menghasilkan leher batang yang lebih cepat mengering merata saat askip, siung lebih keras, serta daya simpan di gudang gantung meningkat signifikan."
+      ],
+      "paragrafEn": [
+        "Growers often maximize fresh harvest weight only to face soft bulbs and rapid shrinkage after two weeks in storage. Calcium and boron shortages during rapid cell division weaken outer scale integrity.",
+        "Foliar calcium-boron applications at 32 and 42 DAP in Pati trials delivered tighter neck curing, firmer cloves, and storage losses kept under 12%."
+      ],
+      "kutipanId": "Kualitas panen bawang merah tidak berhenti di timbangan basah; daya simpan dan kekerasan siung menentukan harga jual tertinggi.",
+      "kutipanEn": "Shallot quality does not end at fresh weight; bulb firmness and storage life secure top market prices.",
+      "poinUtamaId": [
+        "Aplikasikan kalsium dan boron pada fase 32 serta 42 HST.",
+        "Mempercepat pengeringan leher umbi saat proses askip panen.",
+        "Menjaga susut simpan gudang tetap rendah di bawah 12%."
+      ],
+      "poinUtamaEn": [
+        "Apply soluble calcium and boron at 32 and 42 DAP.",
+        "Speeds up neck curing uniformity immediately after harvest.",
+        "Maintains storage shrinkage below 12% in hanging barns."
+      ],
+      "gambar": "/src/assets/images/material_bionutri_1796910869316.jpg",
+      "captionGambarId": "Formula kalsium boron terukur untuk kekerasan dinding sel umbi bawang merah.",
+      "captionGambarEn": "Measured calcium-boron formula supporting firm shallot clove structure.",
+      "penulis": "Dr. Hendra Kusuma",
+      "jabatanPenulisId": "Divisi Riset Nutrisi",
+      "jabatanPenulisEn": "Nutrient Research Division"
+    },
+    {
+      "id": "ART-07",
+      "slug": "mulsa-jerami-irigasi-tetes-lahan-kering",
+      "kategori": "Teknologi Pertanian",
+      "kategoriEn": "Agri-Tech",
+      "tanggal": "2026-11-12",
+      "lokasi": "Bima, Nusa Tenggara Barat",
+      "waktuBacaId": "4 menit baca",
+      "waktuBacaEn": "4 min read",
+      "judulId": "Kombinasi Mulsa Jerami & Irigasi Tetes pada Budidaya Bawang Merah Lahan Kering",
+      "judulEn": "Straw Mulch & Drip Irrigation Synergy in Dryland Shallot Cultivation",
+      "ringkasId": "Pengaturan kelembaban tanah dengan selang tetes dan mulsa jerami menghemat air 38% serta menstabilkan suhu zona perakaran.",
+      "ringkasEn": "Pairing drip lines with straw mulch saves 38% irrigation water and stabilizes root-zone temperatures.",
+      "paragrafId": [
+        "Di sentra bawang merah lahan kering seperti Bima, penguapan air tanah yang tinggi pada siang hari sering menyebabkan ujung daun menguning dan pertumbuhan anakan terhambat. Penggunaan penyiraman manual membutuhkan tenaga dan volume air yang besar setiap hari.",
+        "Penerapan selang irigasi tetes bertekanan rendah yang dipadukan penutup mulsa jerami tipis menjaga suhu tanah tetap sejuk dan kelembaban merata sepanjang hari. Efisiensi air meningkat 38% sekaligus mempermudah aplikasi nutrisi kocor lewat jalur tetes."
+      ],
+      "paragrafEn": [
+        "In dryland shallot regions such as Bima, intense midday evaporation frequently causes tip burn and stunted tillering while demanding heavy daily water volumes.",
+        "Installing low-pressure drip lines beneath light straw mulch keeps the root zone cool and evenly moist, cutting water usage by 38% and enabling fertigation directly to roots."
+      ],
+      "kutipanId": "Irigasi tetes dan mulsa jerami menjaga kesejukan akar sehingga tanaman tetap aktif menyerap nutrisi meski di musim kemarau terik.",
+      "kutipanEn": "Drip irrigation under straw mulch cools the root zone so shallots keep absorbing nutrients through dry heat.",
+      "poinUtamaId": [
+        "Gunakan mulsa jerami tipis untuk menekan penguapan permukaan bedengan.",
+        "Salurkan air dan nutrisi kocor langsung lewat selang irigasi tetes.",
+        "Menghemat pemakaian air hingga 38% selama siklus tanam."
+      ],
+      "poinUtamaEn": [
+        "Apply light straw mulch to reduce bed surface evaporation.",
+        "Deliver water and soluble nutrients directly through drip tape.",
+        "Reduces seasonal irrigation water demand by up to 38%."
+      ],
+      "gambar": "/src/assets/images/material_recovery_pack_1796910869550.jpg",
+      "captionGambarId": "Pendampingan instalasi irigasi tetes dan pembenahan bedengan lahan kering.",
+      "captionGambarEn": "Field setup of drip lines and bed conditioning on dryland shallot farms.",
+      "penulis": "Raka Pratama",
+      "jabatanPenulisId": "Unit Teknologi Lahan",
+      "jabatanPenulisEn": "Field Technology Unit"
+    }
+  ],
+  "homeFaqItems": [
+    {
+      "qId": "Apa fokus layanan utama di Farm with Firman?",
+      "qEn": "What are the core services at Farm with Firman?",
+      "aId": "Kami fokus pada pendampingan budidaya dari awal tanam hingga panen serta Plant Recovery Program untuk memulihkan tanaman kerdil atau pertumbuhan macet, khususnya komoditas bawang merah.",
+      "aEn": "We focus on full-cycle crop mentoring from planting to harvest and our Plant Recovery Program for stunted or stalled crops, specializing in shallots."
+    },
+    {
+      "qId": "Siapa saja yang bisa memakai jasa pendampingan ini?",
+      "qEn": "Who can use these mentoring services?",
+      "aId": "Layanan terbuka untuk petani individu, kelompok tani, pemilik lahan pertanian, pengusaha/agropreneur, investor pemilik lahan, maupun pemula yang baru memulai budidaya.",
+      "aEn": "Our services support individual farmers, farmer groups, landowners, agropreneurs, farm investors, and beginners starting cultivation."
+    },
+    {
+      "qId": "Apakah pendampingan bisa dilakukan secara online dari luar daerah?",
+      "qEn": "Can mentoring and consultation be conducted online remotely?",
+      "aId": "Bisa. Konsultasi dilakukan fleksibel melalui WhatsApp (chat, telepon, foto/video tanaman, form monitoring, dan laporan perkembangan) maupun kunjungan lapangan sesuai jarak tempuh.",
+      "aEn": "Yes. Consultations run smoothly via WhatsApp (chat, call, crop photos/videos, monitoring forms, and progress reports) as well as on-site visits within reachable distances."
+    },
+    {
+      "qId": "Apa perbedaan layanan ini dibanding cara bertani berdasarkan kebiasaan?",
+      "qEn": "How does this differ from habit-based farming?",
+      "aId": "Keputusan budidaya diambil berdasarkan analisis kondisi aktual tanaman dan lahan, dilengkapi SOP pemupukan terstruktur serta rekomendasi dosis tepat agar biaya produksi lebih efisien.",
+      "aEn": "Decisions rely on actual crop and soil analysis paired with structured fertilization SOPs and targeted dosing so production costs stay controlled."
+    },
+    {
+      "qId": "Bagaimana tahapan pendampingan dari tanam sampai panen?",
+      "qEn": "What are the mentoring stages from planting to harvest?",
+      "aId": "Alur berjalan bertahap mulai dari Persiapan Lahan, Tanam, Pemupukan, Perawatan, Monitoring, Koreksi, Persiapan Panen, Panen, hingga Evaluasi hasil.",
+      "aEn": "Mentoring progresses step-by-step through Land Preparation, Planting, Fertilization, Care, Monitoring, Correction, Pre-Harvest, Harvest, and Post-Harvest Evaluation."
+    },
+    {
+      "qId": "Bagaimana jika tanaman sudah terlanjur kerdil atau macet?",
+      "qEn": "What if crops are already stunted or stalled?",
+      "aId": "Masuk ke Plant Recovery Program yang meliputi pemeriksaan kondisi, rekomendasi tindakan koreksi cepat, monitoring berkala, dan evaluasi perkembangan hingga tanaman pulih.",
+      "aEn": "We enroll the plot into our Plant Recovery Program covering condition checks, rapid corrective actions, routine monitoring, and recovery evaluation."
+    },
+    {
+      "qId": "Bagaimana sistem konsultasi dan pembayaran layanannya?",
+      "qEn": "How do consultation access and payment terms work?",
+      "aId": "Klien mendapat akses konsultasi tidak terbatas saat menghadapi kendala di lapangan, serta tersedia skema pembayaran penuh setelah panen atau tanaman pulih untuk meringankan cash flow awal.",
+      "aEn": "Clients receive unlimited consultation whenever field issues arise, plus payment options settled in full after harvest or recovery to ease upfront cash flow."
+    }
+  ],
+  "whyChooseUsItems": [
+    {
+      "titleId": "Pendampingan Tanam sampai Panen",
+      "titleEn": "Planting-to-Harvest Mentoring",
+      "valueId": "Petani tidak berjalan sendiri sepanjang satu siklus budidaya.",
+      "valueEn": "Farmers never navigate an entire crop cycle alone."
+    },
+    {
+      "titleId": "Analisis Kondisi Aktual Tanaman",
+      "titleEn": "Actual Crop Condition Analysis",
+      "valueId": "Keputusan lebih terarah berdasarkan kondisi lapangan, bukan kebiasaan.",
+      "valueEn": "Decisions are guided by real field conditions rather than guesswork."
+    },
+    {
+      "titleId": "SOP Pemupukan Terstruktur",
+      "titleEn": "Structured Fertilization SOP",
+      "valueId": "Dosis pupuk terukur sehingga serapan hara optimal dan biaya terkendali.",
+      "valueEn": "Measured dosing optimizes nutrient uptake and controls input costs."
+    },
+    {
+      "titleId": "Pendampingan Tanaman Kerdil",
+      "titleEn": "Stunted Crop Recovery",
+      "valueId": "Plant Recovery Program membantu memulihkan tanaman macet atau bermasalah.",
+      "valueEn": "Plant Recovery Program rescues stalled or stressed crops effectively."
+    },
+    {
+      "titleId": "Konsultasi Tidak Terbatas",
+      "titleEn": "Unlimited Consultation",
+      "valueId": "Petani bebas berkonsultasi kapan pun ketika kendala muncul di lahan.",
+      "valueEn": "Farmers can consult anytime field challenges emerge."
+    },
+    {
+      "titleId": "Konsultasi Online WhatsApp",
+      "titleEn": "Remote WhatsApp Mentoring",
+      "valueId": "Menjangkau klien lintas wilayah melalui foto/video, telepon, dan form monitoring.",
+      "valueEn": "Supports growers across regions via photos/videos, calls, and monitoring forms."
+    },
+    {
+      "titleId": "Pembayaran Full Setelah Panen / Pulih",
+      "titleEn": "Full Payment After Harvest / Recovery",
+      "valueId": "Meringankan beban cash flow petani di awal masa tanam atau pemulihan.",
+      "valueEn": "Eases early-season cash flow pressure for farmers."
+    }
+  ],
+  "clientTargetSegments": [
+    { "id": "Petani individu", "en": "Individual farmers" },
+    { "id": "Kelompok tani", "en": "Farmer groups" },
+    { "id": "Pemilik lahan pertanian", "en": "Agricultural landowners" },
+    { "id": "Pengusaha / agropreneur", "en": "Entrepreneurs / agropreneurs" },
+    { "id": "Investor pemilik lahan", "en": "Farmland investors" },
+    { "id": "Pemula budidaya tanaman", "en": "New crop cultivation starters" }
+  ],
+  "missionItems": [
+    {
+      "id": "Pendampingan pertanian terstruktur dari masa tanam hingga panen.",
+      "en": "Structured agricultural mentoring from planting through harvest."
+    },
+    {
+      "id": "Membantu petani mengatasi masalah tanaman kerdil dan pertumbuhan macet.",
+      "en": "Helping farmers resolve stunted and stalled crop growth."
+    },
+    {
+      "id": "Meningkatkan efisiensi biaya produksi melalui dosis tepat guna.",
+      "en": "Improving production cost efficiency with targeted dosing."
+    },
+    {
+      "id": "Mengembangkan SOP budidaya praktis yang mudah diterapkan petani.",
+      "en": "Developing practical cultivation SOPs easy for farmers to follow."
+    },
+    {
+      "id": "Menghadirkan sistem konsultasi dan monitoring pertanian berbasis digital.",
+      "en": "Delivering digital-first agricultural consultation and monitoring."
+    },
+    {
+      "id": "Membangun hubungan jangka panjang dan basis data budidaya berkualitas.",
+      "en": "Building long-term farmer partnerships and quality field databases."
+    }
+  ],
+  "portfolioItems": [
+    {
+      "mitra": "Kelompok Tani Subur Brebes",
+      "lokasi": "Wanasari, Brebes, Jawa Tengah",
+      "programKey": "pendampingan",
+      "capaianId": "+28% Bobot Umbi Bawang Merah",
+      "capaianEn": "+28% Shallot Bulb Yield",
+      "luas": "12 Ha",
+      "gambar": "/src/assets/images/hero_agrokonsul_field_1796988119709.jpg"
+    },
+    {
+      "mitra": "CV Tani Sejahtera Nganjuk",
+      "lokasi": "Sukomoro, Nganjuk, Jawa Timur",
+      "programKey": "produk",
+      "capaianId": "140+ Lahan Bawang Merah Terdistribusi",
+      "capaianEn": "140+ Shallot Farms Supplied",
+      "luas": "Cabang & Agen",
+      "gambar": "/src/assets/images/material_bionutri_1796910869316.jpg"
+    },
+    {
+      "mitra": "Kebun Bawang Merah Bauji",
+      "lokasi": "Dringu, Probolinggo, Jawa Timur",
+      "programKey": "pemulihan",
+      "capaianId": "88% Tingkat Pulih Lahan Moler",
+      "capaianEn": "88% Twister Recovery Rate",
+      "luas": "8 Ha",
+      "gambar": "/src/assets/images/material_recovery_pack_1796910869550.jpg"
+    }
+  ]
+}

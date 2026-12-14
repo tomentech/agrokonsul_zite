@@ -1,0 +1,14 @@
+{
+  "name": "@project/agrokonsul",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "typecheck": "zitejs check"
+  },
+  "dependencies": {
+    "@vis.gl/react-google-maps": "^1.10.2"
+  }
+}

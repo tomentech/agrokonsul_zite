@@ -1,0 +1,80 @@
+{
+  "defaultWebsitePages": [
+    { "key": "beranda", "path": "/", "labelId": "Beranda", "labelEn": "Home" },
+    { "key": "pendampingan", "path": "/pendampingan", "labelId": "Pendampingan", "labelEn": "Mentoring" },
+    { "key": "pemulihan", "path": "/pemulihan", "labelId": "Pemulihan", "labelEn": "Recovery" },
+    { "key": "produk", "path": "/produk", "labelId": "Produk", "labelEn": "Products" },
+    { "key": "artikel", "path": "/artikel", "labelId": "Artikel", "labelEn": "Articles" },
+    { "key": "tentang_kami", "path": "/tentang-kami", "labelId": "Tentang Kami", "labelEn": "About Us" }
+  ],
+  "allAdminMenus": [
+    "dashboard",
+    "mitra_client",
+    "mitra_supplier",
+    "mitra_affiliate",
+    "layanan",
+    "progress",
+    "office",
+    "finance",
+    "laporan",
+    "database",
+    "pengaturan_akun"
+  ],
+  "allManagerOwnerMenus": [
+    "dashboard",
+    "mitra_client",
+    "mitra_supplier",
+    "mitra_affiliate",
+    "layanan",
+    "progress",
+    "office",
+    "finance",
+    "laporan",
+    "database",
+    "pengaturan_akun",
+    "pengaturan_bisnis",
+    "pengaturan_sistem",
+    "pengaturan_akses"
+  ],
+  "clientTabPaths": {
+    "all": "/client",
+    "tasks": "/client/layanan-aktif",
+    "cart": "/client/keranjang",
+    "billing": "/client/tagihan",
+    "settings": "/client/pengaturan"
+  },
+  "adminMenuPaths": {
+    "dashboard": "/back-office",
+    "mitra_client": "/back-office/mitra/client",
+    "mitra_supplier": "/back-office/mitra/supplier",
+    "mitra_affiliate": "/back-office/mitra/affiliate",
+    "layanan": "/back-office/layanan",
+    "progress": "/back-office/progress",
+    "office": "/back-office/office",
+    "finance": "/back-office/finance",
+    "laporan": "/back-office/laporan",
+    "database": "/back-office/database",
+    "pengaturan_akun": "/back-office/pengaturan-akun",
+    "pengaturan_bisnis": "/back-office/pengaturan-bisnis",
+    "pengaturan_sistem": "/back-office/pengaturan-sistem",
+    "pengaturan_akses": "/back-office/pengaturan-akses"
+  },
+  "clientKategoriList": ["Mandiri", "Organisasi", "Instansi"],
+  "clientEntitasOptions": {
+    "Mandiri": ["Bapak", "Ibu"],
+    "Organisasi": ["Kelompok Tani", "Asosiasi Petani"],
+    "Instansi": ["UD", "CV", "PT", "Yayasan"]
+  },
+  "addressLabels": ["Rumah", "Kantor", "Gudang", "Basecamp"],
+  "storageKeys": {
+    "database": "fwf_backoffice_db_v4",
+    "legacyDatabase": "agrokonsul_backoffice_db_v1",
+    "adminSession": "agrokonsul_active_user_id_v1",
+    "clientSession": "agrokonsul_active_client_id_v1",
+    "portalRoute": "agrokonsul_portal_route_v1"
+  },
+  "defaultAvatars": {
+    "client": "/src/assets/images/avatar_client_farmer_1797003479754.jpg",
+    "admin": "/src/assets/images/avatar_consultant_1796910868696.jpg"
+  }
+}

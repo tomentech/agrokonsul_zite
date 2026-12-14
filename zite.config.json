@@ -3,5 +3,8 @@
   "project": {
     "name": "Agrokonsul",
     "basePublicIdentifier": "58c96cc7d762cdba"
+  },
+  "integrations": {
+    "github": { "type": "github", "connectionId": "svc_601018" }
   }
 }

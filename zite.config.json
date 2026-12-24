@@ -5,6 +5,13 @@
     "basePublicIdentifier": "58c96cc7d762cdba"
   },
   "integrations": {
-    "github": { "type": "github", "connectionId": "svc_601018" }
+    "github": {
+      "type": "github",
+      "connectionId": "svc_601018"
+    },
+    "googlesheets": {
+      "type": "googlesheets",
+      "connectionId": "svc_605813"
+    }
   }
 }

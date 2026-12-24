@@ -1,4 +1,7 @@
 {
   "id": "gs9bq9ue3n",
-  "accessMode": "external"
+  "accessMode": "external",
+  "integrationSettings": {
+    "googlesheets": { "spreadsheet": "16va_fCSH8ZQaBcdK_P_ibGpXppirfvm9l7HZRg5G0LQ" }
+  }
 }

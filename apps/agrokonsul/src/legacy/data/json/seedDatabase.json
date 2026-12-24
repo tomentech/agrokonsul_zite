@@ -8,12 +8,42 @@
     "alamat": "Jl. Agro Raya No. 18, Sukomoro, Nganjuk, Jawa Timur",
     "bahasa": "id",
     "websitePages": [
-      { "key": "beranda", "path": "/", "labelId": "Beranda", "labelEn": "Home" },
-      { "key": "pendampingan", "path": "/pendampingan", "labelId": "Pendampingan", "labelEn": "Mentoring" },
-      { "key": "pemulihan", "path": "/pemulihan", "labelId": "Pemulihan", "labelEn": "Recovery" },
-      { "key": "produk", "path": "/produk", "labelId": "Produk", "labelEn": "Products" },
-      { "key": "artikel", "path": "/artikel", "labelId": "Artikel", "labelEn": "Articles" },
-      { "key": "tentang_kami", "path": "/tentang-kami", "labelId": "Tentang Kami", "labelEn": "About Us" }
+      {
+        "key": "beranda",
+        "path": "/",
+        "labelId": "Beranda",
+        "labelEn": "Home"
+      },
+      {
+        "key": "pendampingan",
+        "path": "/pendampingan",
+        "labelId": "Pendampingan",
+        "labelEn": "Mentoring"
+      },
+      {
+        "key": "pemulihan",
+        "path": "/pemulihan",
+        "labelId": "Pemulihan",
+        "labelEn": "Recovery"
+      },
+      {
+        "key": "produk",
+        "path": "/produk",
+        "labelId": "Produk",
+        "labelEn": "Products"
+      },
+      {
+        "key": "artikel",
+        "path": "/artikel",
+        "labelId": "Artikel",
+        "labelEn": "Articles"
+      },
+      {
+        "key": "tentang_kami",
+        "path": "/tentang-kami",
+        "labelId": "Tentang Kami",
+        "labelEn": "About Us"
+      }
     ]
   },
   "users": [
@@ -24,8 +54,8 @@
       "whatsapp": "081230001111",
       "email": "firman@farmwithfirman.id",
       "username": "owner",
-      "password": "123",
-      "pin": "111111",
+      "password": "",
+      "pin": "",
       "role": "owner",
       "izinMenu": [
         "dashboard",
@@ -64,8 +94,8 @@
       "whatsapp": "081230002222",
       "email": "manager@farmwithfirman.id",
       "username": "manager",
-      "password": "123",
-      "pin": "222222",
+      "password": "",
+      "pin": "",
       "role": "manager",
       "izinMenu": [
         "dashboard",
@@ -93,8 +123,8 @@
       "whatsapp": "081230003333",
       "email": "admin@farmwithfirman.id",
       "username": "admin",
-      "password": "123",
-      "pin": "333333",
+      "password": "",
+      "pin": "",
       "role": "admin",
       "izinMenu": [
         "dashboard",
@@ -131,7 +161,7 @@
       "lokasiLahan": "Sukomoro, Nganjuk, Jawa Timur",
       "jenisKomoditas": "Bawang Merah (Thailand)",
       "statusAkun": "Aktif",
-      "passwordPin": "123456",
+      "passwordPin": "",
       "tanggalDaftar": "2026-10-01",
       "daftarAlamat": [
         {
@@ -173,7 +203,7 @@
       "lokasiLahan": "Wanasari, Brebes, Jawa Tengah",
       "jenisKomoditas": "Bawang Merah (Bima Brebes)",
       "statusAkun": "Aktif",
-      "passwordPin": "654321",
+      "passwordPin": "",
       "tanggalDaftar": "2026-11-12",
       "daftarAlamat": [
         {
@@ -205,7 +235,7 @@
       "lokasiLahan": "Dringu, Probolinggo, Jawa Timur",
       "jenisKomoditas": "Bawang Merah (Bauji)",
       "statusAkun": "Aktif",
-      "passwordPin": "123456",
+      "passwordPin": "",
       "tanggalDaftar": "2026-11-25",
       "daftarAlamat": [
         {
@@ -237,7 +267,7 @@
       "lokasiLahan": "Pare, Kediri, Jawa Timur",
       "jenisKomoditas": "Bawang Merah (Tajuk)",
       "statusAkun": "Aktif",
-      "passwordPin": "112233",
+      "passwordPin": "",
       "tanggalDaftar": "2026-12-01",
       "daftarAlamat": [
         {
@@ -638,18 +668,114 @@
     }
   ],
   "spreadsheets": [
-    { "id": "SH-01", "kode": "a", "namaFile": "Database Client Bawang Merah", "domain": "clients", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" },
-    { "id": "SH-02", "kode": "b", "namaFile": "Database Supplier & Affiliate", "domain": "suppliers", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" },
-    { "id": "SH-03", "kode": "c", "namaFile": "Database Produk, SOP Dosis & Nutrisi", "domain": "materials", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" },
-    { "id": "SH-04", "kode": "d", "namaFile": "Database Layanan Pendampingan & Plant Recovery", "domain": "services", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" },
-    { "id": "SH-05", "kode": "e", "namaFile": "Database Monitoring Pendampingan Tanam-Panen", "domain": "progress_pendampingan", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" },
-    { "id": "SH-06", "kode": "f", "namaFile": "Database Monitoring Pemulihan Tanaman Kerdil", "domain": "progress_pemulihan", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" },
-    { "id": "SH-07", "kode": "g", "namaFile": "Database Transaksi & Dokumen Office", "domain": "officeDocs", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" },
-    { "id": "SH-08", "kode": "h", "namaFile": "Database Admin & Pengaturan Hak Akses", "domain": "users", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" },
-    { "id": "SH-09", "kode": "i", "namaFile": "Database Transaksi Masuk", "domain": "transactionsIn", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" },
-    { "id": "SH-10", "kode": "j", "namaFile": "Database Transaksi Keluar", "domain": "transactionsOut", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" },
-    { "id": "SH-11", "kode": "k", "namaFile": "Database Laporan Neraca & Laba Rugi", "domain": "finance_report", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" },
-    { "id": "SH-12", "kode": "l", "namaFile": "Database SOP, Template & Laporan WA", "domain": "templates", "spreadsheetId": "", "gasWebAppUrl": "", "statusKoneksi": "Lokal" }
+    {
+      "id": "SH-01",
+      "kode": "a",
+      "namaFile": "Database Client Bawang Merah",
+      "domain": "clients",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    },
+    {
+      "id": "SH-02",
+      "kode": "b",
+      "namaFile": "Database Supplier & Affiliate",
+      "domain": "suppliers",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    },
+    {
+      "id": "SH-03",
+      "kode": "c",
+      "namaFile": "Database Produk, SOP Dosis & Nutrisi",
+      "domain": "materials",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    },
+    {
+      "id": "SH-04",
+      "kode": "d",
+      "namaFile": "Database Layanan Pendampingan & Plant Recovery",
+      "domain": "services",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    },
+    {
+      "id": "SH-05",
+      "kode": "e",
+      "namaFile": "Database Monitoring Pendampingan Tanam-Panen",
+      "domain": "progress_pendampingan",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    },
+    {
+      "id": "SH-06",
+      "kode": "f",
+      "namaFile": "Database Monitoring Pemulihan Tanaman Kerdil",
+      "domain": "progress_pemulihan",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    },
+    {
+      "id": "SH-07",
+      "kode": "g",
+      "namaFile": "Database Transaksi & Dokumen Office",
+      "domain": "officeDocs",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    },
+    {
+      "id": "SH-08",
+      "kode": "h",
+      "namaFile": "Database Admin & Pengaturan Hak Akses",
+      "domain": "users",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    },
+    {
+      "id": "SH-09",
+      "kode": "i",
+      "namaFile": "Database Transaksi Masuk",
+      "domain": "transactionsIn",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    },
+    {
+      "id": "SH-10",
+      "kode": "j",
+      "namaFile": "Database Transaksi Keluar",
+      "domain": "transactionsOut",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    },
+    {
+      "id": "SH-11",
+      "kode": "k",
+      "namaFile": "Database Laporan Neraca & Laba Rugi",
+      "domain": "finance_report",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    },
+    {
+      "id": "SH-12",
+      "kode": "l",
+      "namaFile": "Database SOP, Template & Laporan WA",
+      "domain": "templates",
+      "spreadsheetId": "",
+      "gasWebAppUrl": "",
+      "statusKoneksi": "Lokal"
+    }
   ],
   "teraboxFolders": [
     {

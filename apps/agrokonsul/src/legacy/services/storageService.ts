@@ -192,52 +192,18 @@ export function savePortalRoute(route: PortalRoute): void {
   }
 }
 
-/**
- * Deterministic Google Apps Script (GAS) Web App REST Connector
- * Pings or pushes domain payloads when user configures a real GAS URL.
- */
+/** Data is read and written through the server to Google Sheets; these keep the Database menu working. */
 export async function checkSpreadsheetHealth(
   config: SpreadsheetConfigItem
 ): Promise<{ status: 'Terhubung' | 'Lokal' | 'Gagal'; message: string }> {
-  if (!config.gasWebAppUrl.trim()) {
-    return { status: 'Lokal', message: 'Endpoint GAS belum diisi (mode penyimpanan lokal aktif).' };
-  }
-  try {
-    const url = new URL(config.gasWebAppUrl.trim());
-    url.searchParams.set('action', 'health');
-    url.searchParams.set('domain', config.domain);
-    const res = await fetch(url.toString(), { method: 'GET' });
-    if (!res.ok) {
-      return { status: 'Gagal', message: `HTTP ${res.status}` };
-    }
-    return { status: 'Terhubung', message: 'OK' };
-  } catch {
-    return { status: 'Gagal', message: 'Gagal terhubung ke URL Apps Script.' };
-  }
+  return config.spreadsheetId
+    ? { status: 'Terhubung', message: 'Tersambung ke Google Sheets.' }
+    : { status: 'Gagal', message: 'Spreadsheet belum terdaftar di sheet Database.' };
 }
 
 export async function syncDomainToGas(
-  config: SpreadsheetConfigItem,
-  payload: unknown
+  _config: SpreadsheetConfigItem,
+  _payload: unknown
 ): Promise<{ ok: boolean; message: string }> {
-  if (!config.gasWebAppUrl.trim()) {
-    return { ok: true, message: 'Tersimpan lokal.' };
-  }
-  try {
-    const res = await fetch(config.gasWebAppUrl.trim(), {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        domain: config.domain,
-        spreadsheetId: config.spreadsheetId,
-        records: payload,
-      }),
-    });
-    if (!res.ok) {
-      return { ok: false, message: `Sync error HTTP ${res.status}` };
-    }
-    return { ok: true, message: 'Sinkronisasi spreadsheet berhasil.' };
-  } catch {
-    return { ok: false, message: 'Gagal mengirim data ke endpoint Apps Script.' };
-  }
+  return { ok: true, message: 'Data tersimpan otomatis ke Google Sheets setiap kali diubah.' };
 }

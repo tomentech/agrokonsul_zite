@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { logout } from 'zitejs/auth';
+import { getPortalData, saveDomain } from '../lib/agro.functions';
+import type { Session } from '../lib/session';
+import { AuthNotice } from './components/auth/AuthNotice';
 import { APIProvider } from '@vis.gl/react-google-maps';
-import { LoginScreen } from './components/auth/LoginScreen';
-import { ClientAuthScreen } from './components/client/ClientAuthScreen';
 import { ClientDashboardView, ClientTabKey } from './components/client/ClientDashboardView';
-import { ClientSignInPage } from './components/client/ClientSignInPage';
 import { AppShell } from './components/layout/AppShell';
 import { DashboardView } from './components/views/DashboardView';
 import { DatabaseView } from './components/views/DatabaseView';
@@ -15,22 +16,9 @@ import { OfficeView } from './components/views/OfficeView';
 import { PengaturanView } from './components/views/PengaturanView';
 import { ProgressView } from './components/views/ProgressView';
 import { WebsitePage } from './components/website/WebsitePage';
-import { ADMIN_MENU_PATHS, CLIENT_TAB_PATHS } from './data/seedData';
+import { ADMIN_MENU_PATHS, CLIENT_TAB_PATHS, SEED_DATABASE_STATE } from './data/seedData';
 import { MENU_LABELS, t } from './i18n/translations';
-import {
-  CLIENT_SESSION_KEY,
-  SESSION_KEY,
-  STORAGE_KEY,
-  loadActiveClientId,
-  loadActiveUserId,
-  loadDatabase,
-  loadPortalRoute,
-  resetDatabaseToSeed,
-  saveActiveClientId,
-  saveActiveUserId,
-  saveDatabase,
-  savePortalRoute,
-} from './services/storageService';
+import { loadPortalRoute, savePortalRoute } from './services/storageService';
 import {
   AppDatabaseState,
   ClientItem,
@@ -108,25 +96,62 @@ function resolveAdminMenuFromPath(pathname: string): MenuKey {
   return altEntry ? altEntry[0] : 'dashboard';
 }
 
-function resolveInitialSessions(initialRoute: PortalRoute): {
-  userId: string | null;
-  clientId: string | null;
-} {
-  const uid = loadActiveUserId();
-  const cid = loadActiveClientId();
-  if (uid && cid) {
-    if (initialRoute === 'admin_backoffice') {
-      saveActiveClientId(null);
-      return { userId: uid, clientId: null };
-    }
-    saveActiveUserId(null);
-    return { userId: null, clientId: cid };
-  }
-  return { userId: uid, clientId: cid };
-}
+
+const EMPTY_DB: AppDatabaseState = {
+  ...SEED_DATABASE_STATE,
+  users: [],
+  clients: [],
+  suppliers: [],
+  materials: [],
+  services: [],
+  progressLogs: [],
+  officeDocs: [],
+  transactionsIn: [],
+  transactionsOut: [],
+  templates: [],
+  spreadsheets: [],
+  teraboxFolders: [],
+  completedClientTasks: [],
+  clientCart: {},
+};
+
+const PERSISTED_DOMAINS = [
+  'users', 'clients', 'suppliers', 'materials', 'services', 'progressLogs', 'officeDocs',
+  'transactionsIn', 'transactionsOut', 'balanceAdjustments', 'templates', 'systemSettings', 'teraboxFolders',
+] as const satisfies readonly (keyof AppDatabaseState)[];
 
 export default function App() {
-  const [db, setDb] = useState<AppDatabaseState>(() => loadDatabase());
+  const [db, setDb] = useState<AppDatabaseState>(EMPTY_DB);
+  const dbRef = useRef(db);
+  const [session, setSession] = useState<Session | null>(null);
+  const [loadError, setLoadError] = useState('');
+
+  const reload = useCallback(async () => {
+    try {
+      const res = JSON.parse((await getPortalData()).json) as { session: Session; data: unknown };
+      const data = res.data as Partial<AppDatabaseState>;
+      const next: AppDatabaseState = {
+        ...EMPTY_DB,
+        ...data,
+        systemSettings: { ...SEED_DATABASE_STATE.systemSettings, ...(data.systemSettings ?? {}) },
+        balanceAdjustments: { ...SEED_DATABASE_STATE.balanceAdjustments, ...(data.balanceAdjustments ?? {}) },
+        clientCart: dbRef.current.clientCart ?? {},
+      };
+      if (!next.systemSettings.websitePages?.length) {
+        next.systemSettings.websitePages = SEED_DATABASE_STATE.systemSettings.websitePages;
+      }
+      dbRef.current = next;
+      setDb(next);
+      setSession(res.session as Session);
+      setLoadError('');
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : 'Gagal memuat data.');
+    }
+  }, []);
+
+  useEffect(() => {
+    void reload();
+  }, [reload]);
 
   const initialPath = cleanPathname(window.location.pathname);
   const resolvedInitialRoute: PortalRoute = isClientPath(initialPath)
@@ -137,9 +162,7 @@ export default function App() {
     ? 'client_signup'
     : loadPortalRoute();
 
-  const [initialSessions] = useState(() => resolveInitialSessions(resolvedInitialRoute));
-  const [activeUserId, setActiveUserId] = useState<string | null>(initialSessions.userId);
-  const [activeClientId, setActiveClientId] = useState<string | null>(initialSessions.clientId);
+  const activeClientId = session?.kind === 'client' ? session.clientId : null;
   const [route, setRoute] = useState<PortalRoute>(resolvedInitialRoute);
 
   const [clientTab, setClientTab] = useState<ClientTabKey>(() =>
@@ -172,17 +195,25 @@ export default function App() {
   }, [toast]);
 
   const updateDb = (updater: (prev: AppDatabaseState) => AppDatabaseState) => {
-    setDb((prev) => {
-      const next = updater(prev);
-      saveDatabase(next);
-      return next;
-    });
+    const prev = dbRef.current;
+    const next = updater(prev);
+    dbRef.current = next;
+    setDb(next);
+    if (session?.kind !== 'admin') return;
+    for (const key of PERSISTED_DOMAINS) {
+      if (next[key] === prev[key]) continue;
+      saveDomain({ data: { domain: key, json: JSON.stringify(next[key]) } }).catch((err: unknown) => {
+        setToast(err instanceof Error ? err.message : 'Gagal menyimpan ke spreadsheet.');
+        void reload();
+      });
+    }
   };
 
-  const currentUser = useMemo(() => {
-    if (!activeUserId) return null;
-    return db.users.find((u) => u.id === activeUserId && u.statusAktif) ?? null;
-  }, [db.users, activeUserId]);
+  const currentUser = useMemo<UserAccount | null>(() => {
+    if (session?.kind !== 'admin') return null;
+    const base = session.user as unknown as UserAccount;
+    return db.users.find((u) => u.id === base.id) ?? base;
+  }, [db.users, session]);
 
   const currentClient = useMemo(() => {
     if (!activeClientId) return null;
@@ -273,38 +304,6 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, [currentClient, currentUser]);
 
-  // Keep single active login session synchronized across browser tabs
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY) {
-        setDb(loadDatabase());
-      } else if (e.key === CLIENT_SESSION_KEY) {
-        const nextClient = e.newValue;
-        setActiveClientId(nextClient);
-        if (nextClient) {
-          setActiveUserId(null);
-          if (route === 'admin_backoffice') {
-            savePortalRoute('website');
-            setRoute('website');
-            window.history.replaceState({}, '', '/');
-          }
-        }
-      } else if (e.key === SESSION_KEY) {
-        const nextUser = e.newValue;
-        setActiveUserId(nextUser);
-        if (nextUser) {
-          setActiveClientId(null);
-          if (route === 'client_dashboard') {
-            savePortalRoute('website');
-            setRoute('website');
-            window.history.replaceState({}, '', '/');
-          }
-        }
-      }
-    };
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, [route]);
 
   // Sync browser document title for Client Registration, Client Portal & Back-Office
   useEffect(() => {
@@ -413,74 +412,16 @@ export default function App() {
     setRoute('website');
   };
 
-  const handleLoginAdmin = (user: UserAccount) => {
-    saveActiveClientId(null);
-    setActiveClientId(null);
-    saveActiveUserId(user.id);
-    setActiveUserId(user.id);
-    const path = cleanPathname(window.location.pathname);
-    const targetMenu = isAdminPath(path) ? resolveAdminMenuFromPath(path) : 'dashboard';
-    const isManagerOrOwner = user.role === 'manager' || user.role === 'owner';
-    const safeMenu =
-      (targetMenu === 'pengaturan_bisnis' ||
-        targetMenu === 'pengaturan_sistem' ||
-        targetMenu === 'pengaturan_akses') &&
-      !isManagerOrOwner
-        ? 'dashboard'
-        : targetMenu;
-    setActiveMenu(safeMenu);
-    setAuthPopup(null);
-    window.history.pushState({}, '', ADMIN_MENU_PATHS[safeMenu]);
-    savePortalRoute('admin_backoffice');
-    setRoute('admin_backoffice');
-  };
-
-  const handleRegisterAdmin = (user: UserAccount) => {
-    updateDb((prev) => ({
-      ...prev,
-      users: [...prev.users, user],
-    }));
-    handleLoginAdmin(user);
-  };
-
   const handleSignOutAdmin = () => {
-    saveActiveUserId(null);
-    setActiveUserId(null);
-    setAuthPopup(null);
-    navigateRoute('website');
-  };
-
-  const handleLoginClient = (client: ClientItem) => {
-    saveActiveUserId(null);
-    setActiveUserId(null);
-    saveActiveClientId(client.clientId);
-    setActiveClientId(client.clientId);
-    const path = cleanPathname(window.location.pathname);
-    const targetTab = isClientPath(path) ? resolveClientTabFromPath(path) : 'all';
-    setClientTab(targetTab);
-    setAuthPopup(null);
-    window.history.pushState({}, '', CLIENT_TAB_PATHS[targetTab]);
-    savePortalRoute('client_dashboard');
-    setRoute('client_dashboard');
-  };
-
-  const handleRegisterClient = (client: ClientItem) => {
-    updateDb((prev) => ({
-      ...prev,
-      clients: [client, ...prev.clients],
-    }));
-    handleLoginClient(client);
+    logout({ returnTo: '/' });
   };
 
   const handleSignOutClient = () => {
-    saveActiveClientId(null);
-    setActiveClientId(null);
-    setAuthPopup(null);
-    navigateRoute('website');
+    logout({ returnTo: '/' });
   };
 
   const handleChangeLanguage = (lang: Language) => {
-    updateDb((prev) => ({
+    setDb((prev) => ({
       ...prev,
       systemSettings: { ...prev.systemSettings, bahasa: lang },
     }));
@@ -543,6 +484,23 @@ export default function App() {
     );
   };
 
+  if (!session) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6 text-center">
+        {loadError ? (
+          <div>
+            <p className="text-sm text-red-700">{loadError}</p>
+            <button onClick={() => void reload()} className="mt-3 rounded-xl bg-[#15803D] px-4 py-2 text-sm font-semibold text-white">
+              Coba lagi
+            </button>
+          </div>
+        ) : (
+          <p className="text-sm text-[#0F2418]/60">Memuat data…</p>
+        )}
+      </div>
+    );
+  }
+
   // 1. Client Dashboard (when authenticated)
   if (route === 'client_dashboard' && currentClient) {
     const clientCartItems = db.clientCart?.[currentClient.clientId] ?? [];
@@ -603,45 +561,9 @@ export default function App() {
             };
           });
         }}
-        onCheckoutCart={(note) => {
-          if (clientCartItems.length === 0) return null;
-          let total = 0;
-          const summaryParts: string[] = [];
-          for (const item of clientCartItems) {
-            const mat = db.materials.find((m) => m.id === item.materialId);
-            if (!mat) continue;
-            total += mat.hargaSatuan * item.qty;
-            summaryParts.push(`${mat.material} x${item.qty}`);
-          }
-          if (summaryParts.length === 0) return null;
-          const newDoc: OfficeDocumentItem = {
-            dokumenId: `INV-2026-${String(db.officeDocs.length + 1).padStart(3, '0')}`,
-            tipeDokumen: 'Invoice',
-            layananId: `ORD-${Date.now().toString().slice(-4)}`,
-            clientId: currentClient.clientId,
-            tanggalTerbit: getTodayIsoGMT7(),
-            nominal: total,
-            statusBayar: 'DP',
-            linkTemplate: 'TMP-DOC-01',
-            catatan: `Pesanan Produk: ${summaryParts.join(', ')}${note ? ` (${note})` : ''}`,
-          };
-          updateDb((prev) => {
-            const currentMap = prev.clientCart ?? {};
-            return {
-              ...prev,
-              officeDocs: [newDoc, ...prev.officeDocs],
-              clientCart: { ...currentMap, [currentClient.clientId]: [] },
-            };
-          });
-          return newDoc;
-        }}
-        onUpdateClientProfile={(updatedClient) => {
-          updateDb((prev) => ({
-            ...prev,
-            clients: prev.clients.map((c) =>
-              c.clientId === updatedClient.clientId ? updatedClient : c
-            ),
-          }));
+        onCheckoutCart={() => null}
+        onUpdateClientProfile={() => {
+          /* Petani hanya dapat membaca data; perubahan profil dilakukan oleh admin. */
         }}
         onSignOut={handleSignOutClient}
         onNavigateRoute={navigateRoute}
@@ -657,14 +579,12 @@ export default function App() {
     return withMapsProvider(
       <>
         {route === 'client_signup' ? (
-          <ClientSignInPage
-            clients={db.clients}
-            systemSettings={db.systemSettings}
-            language={language}
-            onChangeLanguage={handleChangeLanguage}
-            onRegisterClient={handleRegisterClient}
-            onOpenClientLogin={handleOpenClientAuth}
-            onBackToWebsite={() => navigateRoute('website')}
+          <AuthNotice
+            open
+            kind="client"
+            session={session}
+            redirectUrl="/client"
+            onClose={() => navigateRoute('website')}
           />
         ) : (
           <WebsitePage
@@ -676,39 +596,25 @@ export default function App() {
             onOpenClientAuth={handleOpenClientAuth}
             onOpenClientSignup={handleOpenClientSignup}
             onOpenAdminAuth={handleOpenAdminAuth}
-            onSignOutClient={() => {
-              saveActiveClientId(null);
-              setActiveClientId(null);
-              setAuthPopup(null);
-            }}
-            onSignOutAdmin={() => {
-              saveActiveUserId(null);
-              setActiveUserId(null);
-              setAuthPopup(null);
-            }}
+            onSignOutClient={handleSignOutClient}
+            onSignOutAdmin={handleSignOutAdmin}
           />
         )}
 
-        <ClientAuthScreen
-          isOpen={authPopup === 'client'}
+        <AuthNotice
+          open={authPopup === 'client'}
+          kind="client"
+          session={session}
+          redirectUrl="/client"
           onClose={handleCloseAuthPopup}
-          clients={db.clients}
-          systemSettings={db.systemSettings}
-          language={language}
-          onChangeLanguage={handleChangeLanguage}
-          onLoginClient={handleLoginClient}
-          onOpenClientSignup={handleOpenClientSignup}
         />
 
-        <LoginScreen
-          isOpen={authPopup === 'admin'}
+        <AuthNotice
+          open={authPopup === 'admin'}
+          kind="admin"
+          session={session}
+          redirectUrl="/back-office/dashboard"
           onClose={handleCloseAuthPopup}
-          users={db.users}
-          systemSettings={db.systemSettings}
-          language={language}
-          onChangeLanguage={handleChangeLanguage}
-          onLogin={handleLoginAdmin}
-          onRegisterUser={handleRegisterAdmin}
         />
       </>
     );
@@ -1005,8 +911,7 @@ export default function App() {
             notify(t(language, 'deletedSuccess'));
           }}
           onResetDummy={() => {
-            const fresh = resetDatabaseToSeed();
-            setDb(fresh);
+            void reload();
           }}
         />
       )}

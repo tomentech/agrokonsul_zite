@@ -1,4 +1,22 @@
 {
   "version": "1.0",
-  "integrations": {}
+  "integrations": {
+    "googlesheets": {
+      "idMappings": {
+        "spreadsheet": "16va_fCSH8ZQaBcdK_P_ibGpXppirfvm9l7HZRg5G0LQ",
+        "tables": {
+          "Database": "1463043243"
+        },
+        "fields": {
+          "Database": {
+            "idDatabase": "b4165e43-cef9-4571-a3f5-01eb4e7e989c",
+            "jenis": "47750076-4376-4991-a1d2-af164e5f9224",
+            "namaDatabase": "482a11b0-39fc-456e-a2f6-6c394fbbead7",
+            "link": "5eb9f8f5-d0cb-4220-a321-eaedc5288b97",
+            "keterangan": "b6f7aeb9-2ede-44ef-9635-37fe09a5a4e6"
+          }
+        }
+      }
+    }
+  }
 }

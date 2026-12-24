@@ -2,6 +2,13 @@
   "id": "gs9bq9ue3n",
   "accessMode": "external",
   "integrationSettings": {
-    "googlesheets": { "spreadsheet": "16va_fCSH8ZQaBcdK_P_ibGpXppirfvm9l7HZRg5G0LQ" }
+    "googlesheets": {
+      "spreadsheet": "16va_fCSH8ZQaBcdK_P_ibGpXppirfvm9l7HZRg5G0LQ"
+    }
+  },
+  "envVars": {
+    "ZITE_SUPERADMIN_PASSWORD": {
+      "description": "Password super admin tomentech@gmail.com (tidak disimpan di spreadsheet)"
+    }
   }
 }

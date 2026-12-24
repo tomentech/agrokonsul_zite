@@ -9,6 +9,8 @@ declare namespace NodeJS {
     ZITE_GITHUB_ACCESS_TOKEN: string;
     /** googlesheets access token (googlesheets) */
     ZITE_GOOGLESHEETS_ACCESS_TOKEN: string;
+    /** Password super admin tomentech@gmail.com (tidak disimpan di spreadsheet) */
+    ZITE_SUPERADMIN_PASSWORD: string;
     [key: string]: string | undefined;
   }
 }

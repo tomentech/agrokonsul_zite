@@ -215,10 +215,17 @@ export default function App() {
     return db.users.find((u) => u.id === base.id) ?? base;
   }, [db.users, session]);
 
+  const isSuperAdmin = session?.kind === 'admin' && session.isSuperAdmin;
+  const [simClientId, setSimClientId] = useState<string>('');
+
   const currentClient = useMemo(() => {
+    // Super admin may open the client portal as any client, for simulation.
+    if (isSuperAdmin) {
+      return db.clients.find((c) => c.clientId === simClientId) ?? db.clients[0] ?? null;
+    }
     if (!activeClientId) return null;
     return db.clients.find((c) => c.clientId === activeClientId && c.statusAkun === 'Aktif') ?? null;
-  }, [db.clients, activeClientId]);
+  }, [db.clients, activeClientId, isSuperAdmin, simClientId]);
 
   // Guard protected routes & sync URL paths when authenticated or blocked
   useEffect(() => {
@@ -380,13 +387,10 @@ export default function App() {
     setAuthPopup('client');
   };
 
+  // No self sign-up: new clients are registered by admins, so visitors are sent to WhatsApp.
   const handleOpenClientSignup = () => {
-    if (currentClient) {
-      navigateRoute('client_dashboard');
-      return;
-    }
-    setAuthPopup(null);
-    navigateRoute('client_signup');
+    const wa = String(db.systemSettings.whatsapp ?? '').replace(/\D/g, '').replace(/^0/, '62');
+    if (wa) window.open(`https://wa.me/${wa}`, '_blank', 'noopener');
   };
 
   const handleOpenAdminAuth = () => {
@@ -506,6 +510,26 @@ export default function App() {
     const clientCartItems = db.clientCart?.[currentClient.clientId] ?? [];
 
     return withMapsProvider(
+      <>
+      {isSuperAdmin && (
+        <div className="sticky top-0 z-50 flex flex-wrap items-center gap-2 bg-[#163620] px-4 py-2 text-xs text-white">
+          <span className="font-semibold">Mode simulasi super admin — melihat portal sebagai:</span>
+          <select
+            value={currentClient.clientId}
+            onChange={(e) => setSimClientId(e.target.value)}
+            className="rounded-lg bg-white px-2 py-1 text-[#0F2418] max-w-full"
+          >
+            {db.clients.map((c) => (
+              <option key={c.clientId} value={c.clientId}>
+                {c.namaClient} ({c.clientId})
+              </option>
+            ))}
+          </select>
+          <button onClick={() => navigateRoute('admin_backoffice')} className="ml-auto rounded-lg border border-white/40 px-3 py-1 font-semibold">
+            Kembali ke back office
+          </button>
+        </div>
+      )}
       <ClientDashboardView
         client={currentClient}
         db={db}
@@ -568,6 +592,7 @@ export default function App() {
         onSignOut={handleSignOutClient}
         onNavigateRoute={navigateRoute}
       />
+      </>
     );
   }
 

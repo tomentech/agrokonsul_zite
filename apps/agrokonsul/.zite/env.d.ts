@@ -7,6 +7,8 @@ declare namespace NodeJS {
     ZITE_APP_URL: string;
     /** github access token (github) */
     ZITE_GITHUB_ACCESS_TOKEN: string;
+    /** googlesheets access token (googlesheets) */
+    ZITE_GOOGLESHEETS_ACCESS_TOKEN: string;
     [key: string]: string | undefined;
   }
 }

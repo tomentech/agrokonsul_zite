@@ -2300,7 +2300,7 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({
                     onClick={onOpenClientSignup}
                     className="w-full min-h-[44px] px-5 rounded-xl bg-[#163620] hover:bg-[#15803D] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
                   >
-                    <span>{language === 'id' ? 'Daftar Sebagai Mitra Client' : 'Register as Client Partner'}</span>
+                    <span>{language === 'id' ? 'Hubungi Kami via WhatsApp' : 'Contact Us on WhatsApp'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>

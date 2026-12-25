@@ -1,4 +1,5 @@
 import { ZiteError } from 'zitejs/start';
+import { hashPassword, startSession, verifyPassword, verifySuperAdminPassword, type SessionCookie } from './auth.server';
 import {
   DOMAIN_KEYS,
   OBJECT_DOMAINS,
@@ -20,7 +21,7 @@ const ALL_MENUS = [
 import type { Session } from './session';
 export type { Session };
 
-const SECRET_FIELDS = ['password', 'pin', 'passwordPin'];
+const SECRET_FIELDS = ['password', 'pin', 'passwordPin', 'passwordHash'];
 const strip = (r: Rec) => Object.fromEntries(Object.entries(r).filter(([k]) => !SECRET_FIELDS.includes(k)));
 const same = (a: unknown, b: string) => String(a ?? '').trim().toLowerCase() === b.toLowerCase();
 
@@ -48,9 +49,12 @@ const menusOf = (s: Extract<Session, { kind: 'admin' }>) =>
 const hasAny = (s: Extract<Session, { kind: 'admin' }>, menus: string[]) =>
   menusOf(s).some(m => menus.includes(m));
 
-export async function resolveSession(email: string | null): Promise<Session> {
-  if (!email) return { kind: 'guest' };
-  if (SUPER_ADMIN_EMAILS.some(e => same(e, email))) {
+const isSuperEmail = (email: string) => SUPER_ADMIN_EMAILS.some(e => same(e, email));
+
+export async function resolveSession(cookie: SessionCookie | null): Promise<Session> {
+  if (!cookie) return { kind: 'guest' };
+  const { email, mode } = cookie;
+  if (isSuperEmail(email)) {
     return {
       kind: 'admin',
       email,
@@ -72,6 +76,7 @@ export async function resolveSession(email: string | null): Promise<Session> {
   }
   const reg = await readRegistry();
   const [users, clients] = (await Promise.all([readDomain(reg, 'users'), readDomain(reg, 'clients')])) as [Rec[], Rec[]];
+  if (mode === 'admin') {
   const admin = users.find(u => same(u.email, email) && u.statusAktif !== false && u.statusAktif !== 'FALSE');
   if (admin) {
     return {
@@ -81,7 +86,8 @@ export async function resolveSession(email: string | null): Promise<Session> {
       user: { ...strip(admin), izinMenu: Array.isArray(admin.izinMenu) ? admin.izinMenu : [], password: '', pin: '' },
     };
   }
-  const client = clients.find(c => same(c.email, email) && (c.statusAkun ?? 'Aktif') === 'Aktif');
+  }
+  const client = mode === 'client' && clients.find(c => same(c.email, email) && (c.statusAkun ?? 'Aktif') === 'Aktif');
   if (client) return { kind: 'client', email, clientId: String(client.clientId) };
   return { kind: 'unregistered', email };
 }
@@ -146,7 +152,8 @@ export async function saveDomainFor(
   const reg = await readRegistry();
 
   if (domain === 'users') {
-    const incoming = (value as Rec[]).filter(u => u.id !== 'SUPER-ADMIN').map(strip);
+    const stored = (await readDomain(reg, 'users')) as Rec[];
+    const incoming = await applyPasswords((value as Rec[]).filter(u => u.id !== 'SUPER-ADMIN'), stored, 'id', 'password');
     if (hasAny(session, ['pengaturan_akses'])) {
       await writeDomain(reg, 'users', incoming);
       return;
@@ -155,7 +162,6 @@ export async function saveDomainFor(
       throw new ZiteError('FORBIDDEN', 'Anda tidak memiliki izin mengubah data admin.');
     }
     // Own account only: profile fields change, access fields stay as stored.
-    const stored = (await readDomain(reg, 'users')) as Rec[];
     const mineIn = incoming.find(u => u.id === session.user.id);
     if (!mineIn) return;
     const next = stored.map(u =>
@@ -170,5 +176,42 @@ export async function saveDomainFor(
   if (!hasAny(session, WRITE_MENUS[domain])) {
     throw new ZiteError('FORBIDDEN', 'Anda tidak memiliki izin mengubah data ini.');
   }
+  if (domain === 'clients') {
+    const stored = (await readDomain(reg, 'clients')) as Rec[];
+    await writeDomain(reg, 'clients', await applyPasswords(value as Rec[], stored, 'clientId', 'passwordPin'));
+    return;
+  }
   await writeDomain(reg, domain, isObject ? value : (value as Rec[]).map(strip));
+}
+
+const isActive = (v: unknown) => v !== false && v !== 'FALSE';
+
+/** Checks email/username + password against the spreadsheet (or the super admin secret) and starts a session. */
+export async function login(mode: 'admin' | 'client', identifier: string, password: string) {
+  const id = identifier.trim();
+  if (isSuperEmail(id)) {
+    if (!verifySuperAdminPassword(password)) return false;
+    await startSession(SUPER_ADMIN_EMAILS[0], mode);
+    return true;
+  }
+  const reg = await readRegistry();
+  const rows = (await readDomain(reg, mode === 'admin' ? 'users' : 'clients')) as Rec[];
+  const row = rows.find(r => same(r.email, id) || (r.username && same(r.username, id)));
+  if (!row || !row.email) return false;
+  const active = mode === 'admin' ? isActive(row.statusAktif) : (row.statusAkun ?? 'Aktif') === 'Aktif';
+  if (!active || !(await verifyPassword(password, row.passwordHash))) return false;
+  await startSession(String(row.email), mode);
+  return true;
+}
+
+/** New plaintext passwords become hashes; an empty one keeps the stored hash. */
+async function applyPasswords(incoming: Rec[], stored: Rec[], idKey: string, plainKey: string): Promise<Rec[]> {
+  return Promise.all(
+    incoming.map(async r => {
+      const plain = String(r[plainKey] ?? '').trim();
+      const old = stored.find(o => String(o[idKey]) === String(r[idKey]));
+      const passwordHash = plain ? await hashPassword(plain) : old?.passwordHash;
+      return { ...strip(r), ...(passwordHash ? { passwordHash } : {}) };
+    }),
+  );
 }

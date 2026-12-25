@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { logout } from 'zitejs/auth';
-import { getPortalData, saveDomain } from '../lib/agro.functions';
+import { getPortalData, logoutPortal, saveDomain } from '../lib/agro.functions';
 import type { Session } from '../lib/session';
 import { AuthNotice } from './components/auth/AuthNotice';
 import { APIProvider } from '@vis.gl/react-google-maps';
@@ -416,12 +415,23 @@ export default function App() {
     setRoute('website');
   };
 
-  const handleSignOutAdmin = () => {
-    logout({ returnTo: '/' });
+  const signOut = async () => {
+    await logoutPortal();
+    setAuthPopup(null);
+    navigateRoute('website');
+    await reload();
   };
+  const handleSignOutAdmin = () => void signOut();
+  const handleSignOutClient = () => void signOut();
 
-  const handleSignOutClient = () => {
-    logout({ returnTo: '/' });
+  const handleSignedIn = async (kind: 'admin' | 'client') => {
+    await reload();
+    setAuthPopup(null);
+    const targetPath = kind === 'admin' ? ADMIN_MENU_PATHS[activeMenu] : CLIENT_TAB_PATHS[clientTab];
+    if (cleanPathname(window.location.pathname) !== targetPath) window.history.pushState({}, '', targetPath);
+    const nextRoute: PortalRoute = kind === 'admin' ? 'admin_backoffice' : 'client_dashboard';
+    savePortalRoute(nextRoute);
+    setRoute(nextRoute);
   };
 
   const handleChangeLanguage = (lang: Language) => {
@@ -607,8 +617,8 @@ export default function App() {
           <AuthNotice
             open
             kind="client"
+            onSignedIn={() => handleSignedIn('client')}
             session={session}
-            redirectUrl="/client"
             onClose={() => navigateRoute('website')}
           />
         ) : (
@@ -629,16 +639,16 @@ export default function App() {
         <AuthNotice
           open={authPopup === 'client'}
           kind="client"
+            onSignedIn={() => handleSignedIn('client')}
           session={session}
-          redirectUrl="/client"
           onClose={handleCloseAuthPopup}
         />
 
         <AuthNotice
           open={authPopup === 'admin'}
           kind="admin"
+          onSignedIn={() => handleSignedIn('admin')}
           session={session}
-          redirectUrl="/back-office/dashboard"
           onClose={handleCloseAuthPopup}
         />
       </>
